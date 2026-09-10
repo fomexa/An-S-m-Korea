@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="{{brand}}" href="/feed.xml">
+{{head_extra}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="logo" href="/">{{brand}}</a>
+  <nav class="mainnav" aria-label="Main">{{nav}}</nav>
+</header>
+<main id="main">
+  {{crumbs}}
+  <article>
+    <h1>{{h1}}</h1>
+    {{h1_ur}}
+    {{byline}}
+    {{warn}}
+    {{answer}}
+    {{toc}}
+    <div class="prose">
+{{body}}
+    </div>
+    {{faq}}
+    {{sources}}
+  </article>
+  {{related}}
+</main>
+<footer class="site">
+  <nav aria-label="Footer">{{footer_nav}}</nav>
+  <p class="disclaimer">{{brand}} publishes general health information. It is not
+  medical advice and never replaces a consultation with a doctor or pharmacist.</p>
+  <p class="copy">© {{year}} {{brand}}</p>
+</footer>
+</body>
+</html>

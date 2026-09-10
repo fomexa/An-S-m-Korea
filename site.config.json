@@ -1,0 +1,38 @@
+{
+  "brand": "Sehat Compass",
+  "brand_ur": "صحت کمپاس",
+  "tagline": "Plain-language medicine and skincare guides, in Urdu and English.",
+  "tagline_ur": "ادویات اور جِلد کی نگہداشت کی آسان زبان میں رہنمائی۔",
+  "base_url": "https://sehatcompass.example",
+  "locale": "en_US",
+  "twitter": "@sehatcompass",
+  "publisher_email": "editor@sehatcompass.example",
+  "founded": "2026",
+  "sections": {
+    "medicines": {
+      "title": "Medicine Guides",
+      "title_ur": "ادویات کی رہنمائی",
+      "description": "What a medicine is for, how it is normally taken, and what to watch out for — written in plain Urdu and English, reviewed by a pharmacist."
+    },
+    "skincare": {
+      "title": "Skincare Comparisons",
+      "title_ur": "جِلد کی نگہداشت",
+      "description": "Honest, ingredient-first comparisons of the drugstore skincare brands people actually ask about."
+    }
+  },
+  "people": {
+    "author-editorial": {
+      "name": "Sehat Compass Editorial Team",
+      "role": "Health writers",
+      "bio": "Our writers translate primary drug references and dermatology literature into plain Urdu and English. Every medicine page is checked by a licensed pharmacist before publication.",
+      "url": "/about/"
+    },
+    "reviewer-pharmacist": {
+      "name": "Pharmacist Reviewer",
+      "role": "Pharm-D, medical reviewer",
+      "bio": "Reviews every medicine guide for factual accuracy against the manufacturer's leaflet and standard pharmacology references. Replace this placeholder with your named reviewer before launch.",
+      "url": "/editorial-policy/",
+      "placeholder": true
+    }
+  }
+}
