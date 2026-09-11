@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "verify:model": "node --experimental-strip-types scripts/verify-model.ts",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "build:single": "node scripts/build-single.mjs"
   },
   "dependencies": {
     "react": "^19.1.1",

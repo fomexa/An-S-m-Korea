@@ -10,6 +10,7 @@ import HUD from './components/HUD'
 import PillarMap from './components/PillarMap'
 import MiniGame from './components/MiniGame'
 import CoreUpdateModal from './components/CoreUpdateModal'
+import HowToPlay from './components/HowToPlay'
 import SerpStreet from './components/SerpStreet'
 import { btnGhost, btnPrimary } from './components/games/shared'
 
@@ -30,6 +31,10 @@ export default function App() {
 function Game({ initial, onReset }: { initial: GameState; onReset: () => void }) {
   const [state, dispatch] = useReducer(reducer, initial)
   const [open, setOpen] = useState<Pillar | null>(null)
+  // Shows itself to a new player and gets out of the way once they have built
+  // something. The header button brings it back.
+  const [showHelp, setShowHelp] = useState(initial.completed.length === 0)
+  const [confirmingReset, setConfirmingReset] = useState(false)
 
   useEffect(() => storage.save(state), [state])
 
@@ -39,7 +44,10 @@ function Game({ initial, onReset }: { initial: GameState; onReset: () => void })
   const damaged = state.history.at(-1)?.verdict === 'punished' && !state.pendingUpdate
 
   const hardReset = () => {
-    if (!confirm('Bulldoze this estate and start over? This cannot be undone.')) return
+    if (!confirmingReset) {
+      setConfirmingReset(true)
+      return
+    }
     storage.clear()
     onReset()
   }
@@ -55,13 +63,27 @@ function Game({ initial, onReset }: { initial: GameState; onReset: () => void })
               {state.username} · {state.siteName}
             </div>
           </div>
-          <button onClick={hardReset} className="text-[11px] text-muted hover:text-bad px-2 py-1">
-            Bulldoze & restart
+          <button
+            onClick={() => setShowHelp((v) => !v)}
+            className="text-[11px] text-muted hover:text-cream px-2 py-1"
+          >
+            How to play
+          </button>
+          <button
+            onClick={hardReset}
+            onBlur={() => setConfirmingReset(false)}
+            className={`text-[11px] px-2 py-1 ${
+              confirmingReset ? 'text-bad font-semibold' : 'text-muted hover:text-bad'
+            }`}
+          >
+            {confirmingReset ? 'Click again to erase everything' : 'Bulldoze & restart'}
           </button>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-5 space-y-5">
+        {showHelp && <HowToPlay onClose={() => setShowHelp(false)} />}
+
         <div className="rounded-2xl border border-edge bg-panel overflow-hidden">
           <House scores={state.scores} derived={derived} damaged={damaged} />
         </div>

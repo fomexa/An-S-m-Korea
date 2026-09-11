@@ -24,13 +24,18 @@ npm run dev          # http://localhost:5173
 
 ```bash
 npm run build        # typecheck + production build to dist/
+npm run build:single # packs it into one self-contained dist/seo-estate.html
 npm run typecheck
 npm run verify:model # asserts the game still teaches the right lessons
 npm run smoke        # end-to-end: needs `npm run preview` running
 ```
 
 No backend, no accounts, no build-time secrets. `dist/` is a static site you
-can host anywhere.
+can host anywhere, and `npm run build:single` collapses it into a single HTML
+file you can open straight off disk or email to someone.
+
+New players get a **How to play** panel on first load; the header button brings
+it back at any time.
 
 ---
 
